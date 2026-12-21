@@ -9,10 +9,10 @@ export const MEMBERS = [
     people: [
       { name: "Anvi Wadhwa", role: "President" },
       { name: "Srivats", role: "Vice President" },
-      { name: "Daksh Sablok", role: "Software Lead" },
       { name: "Daksh Sablok", role: "General Secretary" },
       { name: "Sharan Gopinath Bailur", role: "Events Lead" },
-      { name: "S N Adithya Srivatsan", role: "R&D Lead" },
+      { name: "S J Advaith", role: "Software Lead" },
+      { name: "Cedric Antony Joseph", role: "R&D Lead" },
       { name: "Ardhra Arunkumar", role: "Curation Lead" },
       { name: "Sri Hasini Chowdhary", role: "Design Lead" },
     ]
@@ -65,9 +65,10 @@ export const SOCIALS = [
 export const DEFY_NEXT = {
   label: "Next edition",
   title: "DeFy",
-  blurb: "The next edition is in the works. Dates, tracks and the prize pool are announced on our socials first.",
-  chips: ["Status: in the works", "Dates: TBA", "Tracks: TBA"],
-  link: { text: "Visit the DeFy site ↗", href: "https://defy26.vercel.app" }
+  year: "'27",
+  blurb: "A free 24-hour Web3 and blockchain hackathon at Kasturba Auditorium, VIT Chennai. Teams of 4–6 build a product and its business model, and the top 10 pitch for a winner and runner-up in each track. Registrations are open on Unstop.",
+  chips: ["9–10 Jan 2027", "₹20 Lakh+ prize pool", "Free entry", "DeFi", "Public Goods", "Open Innovation"],
+  link: { text: "Visit the DeFy'27 site ↗", href: "https://defy.daocommunity.in/" }
 };
 
 // A separate hackathon, co-run with OSPC (Open Source Programming Club) — not a DeFy edition.

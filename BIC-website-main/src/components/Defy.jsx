@@ -32,7 +32,7 @@ export default function Defy() {
         <span className="section-tag reveal-up">Flagship Event</span>
         <h1 className="page-hero-title reveal-up"><em>DeFy</em> —<br />Where Ideas Compete</h1>
         <p className="page-hero-sub reveal-up">
-          24 hours. Two rounds. Nine finalists. BiC's Web3 × Entrepreneurship hackathon brings the brightest minds in VIT Chennai to build, pitch, and win.
+          24 hours. Two rounds. Ten finalists. BiC's Web3 × Entrepreneurship hackathon brings the brightest minds in VIT Chennai to build, pitch, and win.
         </p>
       </div>
 
@@ -46,15 +46,15 @@ export default function Defy() {
         </div>
         <div className="stat-block">
           <span className="stat-icon"><IconTrophy /></span>
-          <div className="stat-number">₹40<sup>k</sup></div>
-          <div className="stat-label">Per Track Prize</div>
-          <div className="stat-desc">₹25k for 1st, ₹15k for 2nd — plus sponsor bounties stacked on top.</div>
+          <div className="stat-number">₹20<sup>L+</sup></div>
+          <div className="stat-label">Prize Pool</div>
+          <div className="stat-desc">Free entry for every team, with a winner and runner-up in each track.</div>
         </div>
         <div className="stat-block">
           <span className="stat-icon"><IconTarget /></span>
-          <div className="stat-number">9</div>
+          <div className="stat-number">10</div>
           <div className="stat-label">Finalist Teams</div>
-          <div className="stat-desc">Only the top 9 teams pitch to judges in the finale. Every year.</div>
+          <div className="stat-desc">The top 10 teams pitch for a winner and runner-up in each track.</div>
         </div>
       </div>
 
@@ -62,7 +62,7 @@ export default function Defy() {
       <div className="wide-card amber-glow reveal-up" style={{ marginBottom: 24 }}>
         <div className="wide-card-left">
           <div className="section-tag">↯ {DEFY_NEXT.label}</div>
-          <div className="defy-hero-num">{DEFY_NEXT.title}<br /><em>Next</em></div>
+          <div className="defy-hero-num">{DEFY_NEXT.title}<em>{DEFY_NEXT.year}</em></div>
           <p style={{ color: 'var(--txt-2)', fontSize: 16, lineHeight: 1.65, maxWidth: '50ch', marginTop: 16 }}>
             {DEFY_NEXT.blurb}
           </p>
@@ -111,14 +111,14 @@ export default function Defy() {
           <div className="fc-eyebrow">Round 01</div>
           <div className="fc-title">Ideate Online</div>
           <div className="fc-body">
-            Pick a track, form a team of 4–6, and submit your idea as a deck on Devfolio. No code yet — this round filters for teams who can <em style={{color:'var(--amber)'}}>think</em>, not just build.
+            Pick a track, form a team of 4–6, and submit your idea online via Unstop. No code yet — this round filters for teams who can <em style={{color:'var(--amber)'}}>think</em>, not just build.
           </div>
         </div>
         <div className="feature-card">
           <div className="fc-eyebrow">Round 02</div>
           <div className="fc-title">Build for 24 Hours</div>
           <div className="fc-body">
-            Shortlisted teams arrive on campus and build for 24 hours straight. Checkpoint evaluations through the night. The top 9 teams go to the finale to pitch.
+            Shortlisted teams arrive on campus and build for 24 hours straight. Checkpoint evaluations through the night. The top 10 teams go to the finale to pitch.
           </div>
         </div>
       </div>

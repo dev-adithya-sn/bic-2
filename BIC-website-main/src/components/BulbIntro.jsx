@@ -154,31 +154,35 @@ export default function BulbIntro({ onEnter }) {
     pendulumGroup.add(pendulumString);
 
     // ── CLICK TO TRIGGER LIGHT/ENTER ────────────────────
+    let rampId, enterTimeout;
     const triggerPull = () => {
       if (pulledRef.current) return;
       pulledRef.current = true;
       setPhase('flicker');
 
-      let count = 0;
-      const iv = setInterval(() => {
-        const on = Math.random() > 0.35;
-        filMat.color.setHex(on ? 0xffdd44 : 0x221100);
-        glassMat.emissiveIntensity = on ? 1.2 : 0.15;
-        spotReveal.intensity = on ? 40 : 2;
-        mainBurstLight.intensity = on ? 15 : 0;
-        count++;
-        if (count > 20) {
-          clearInterval(iv);
-          filMat.color.setHex(0xffee80);
-          glassMat.emissive.setHex(0x553300);
-          glassMat.emissiveIntensity = 1.5;
-          glassMat.transmission = 0.2;
-          spotReveal.intensity = 60;
-          mainBurstLight.intensity = 20;
+      // Smooth warm-up instead of random on/off flicker
+      const DURATION = 1000;
+      const startTime = performance.now();
+      const fromFil = new THREE.Color(0xbb7722), toFil = new THREE.Color(0xffee80);
+      const fromEm = new THREE.Color(0x1f0f02), toEm = new THREE.Color(0x553300);
+
+      const ramp = (now) => {
+        const k = Math.min((now - startTime) / DURATION, 1);
+        const e = k * k * (3 - 2 * k); // smoothstep easing
+        filMat.color.copy(fromFil).lerp(toFil, e);
+        glassMat.emissive.copy(fromEm).lerp(toEm, e);
+        glassMat.emissiveIntensity = 0.3 + (1.5 - 0.3) * e;
+        glassMat.transmission = 0.75 + (0.2 - 0.75) * e;
+        spotReveal.intensity = 18 + (60 - 18) * e;
+        mainBurstLight.intensity = 20 * e;
+        if (k < 1) {
+          rampId = requestAnimationFrame(ramp);
+        } else {
           setPhase('lit');
-          setTimeout(() => onEnter(), 1000);
+          enterTimeout = setTimeout(() => onEnter(), 1000);
         }
-      }, 50);
+      };
+      rampId = requestAnimationFrame(ramp);
     };
 
     // Raycaster to detect click specifically on the bulb
@@ -217,7 +221,7 @@ export default function BulbIntro({ onEnter }) {
       // Pure trigonometric mathematical pendulum swing (no physics tilt or local rotation bugs)
       // Swings left and right like a clean After Effects animation anchor
       const maxAngle = 0.65; // swing angle in radians
-      const angle = Math.sin(t * 2.8) * maxAngle;
+      const angle = Math.sin(t * 1.6) * maxAngle;
       pendulumGroup.rotation.z = angle;
 
       // Get world position of the bulb to update lights and targets
@@ -239,6 +243,8 @@ export default function BulbIntro({ onEnter }) {
 
     return () => {
       cancelAnimationFrame(frameId);
+      cancelAnimationFrame(rampId);
+      clearTimeout(enterTimeout);
       window.removeEventListener('click', handleClick);
       window.removeEventListener('resize', onResize);
       // Free GPU resources and the WebGL context once the intro is gone.
@@ -253,7 +259,6 @@ export default function BulbIntro({ onEnter }) {
         }
       });
       renderer.dispose();
-      renderer.forceContextLoss();
     };
   }, []);
 
@@ -307,7 +312,7 @@ export default function BulbIntro({ onEnter }) {
         </div>
       )}
 
-      <div className={`flicker-overlay ${phase === 'flicker' ? 'active' : ''}`} />
+      <div className="flicker-overlay" />
     </div>
   );
 }
